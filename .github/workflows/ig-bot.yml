@@ -1,0 +1,26 @@
+name: Bot de comentarios de Instagram
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ig-bot
+  cancel-in-progress: false
+
+jobs:
+  responder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bot
+      - name: Responder comentarios «parte 2» y «final»
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+        run: python3 bot/ig_bot.py
